@@ -98,9 +98,9 @@ class TestBreakout(TestCase):
             }
         }
         command = show.cli.commands["interfaces"].commands["breakout"].commands["supported-mode"]
-        with mock.patch.object(show.interfaces, 'readJsonFile', return_value=platform_data), \
-                mock.patch.object(show.interfaces.device_info, 'get_path_to_port_config_file', return_value='platform.json'), \
-                mock.patch.object(show.interfaces.device_info, 'get_path_to_hwsku_dir', return_value='.'):
+        with mock.patch("show.interfaces.readJsonFile", return_value=platform_data), \
+                mock.patch("show.interfaces.device_info.get_path_to_port_config_file",
+                            return_value='platform.json'):
             result = self.runner.invoke(command, ["Ethernet0"], obj=self.obj)
         print(sys.stderr, result.output)
         assert result.output == supported_mode_intf_output
